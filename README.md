@@ -76,7 +76,6 @@ Procedures that are run rarely enough to be forgotten between runs.
 - [Migrating to the split stacks](docs/runbooks/migrating-to-the-split-stacks.md) — the one-time move, done 2026-07-28
 - [Importing the thumbnail library](docs/runbooks/importing-the-thumbnail-library.md) — the editor's images off shared hosting, onto the bot's volume
 - [Moving brittinho.com's data onto the NAS](docs/runbooks/migrating-the-site-data.md) — the gallery, posts, comments and guestbox, slice by slice
-- [Turning on the alerts' voice](docs/runbooks/turning-on-the-alerts-voice.md) — the `piper` container, and why the browser could not do it
 - [LiveKit on the VPS](docs/runbooks/livekit-on-the-vps.md) — DNS (grey cloud), TLS without a token, ports, the bot's webhook, TURN, sizing, updating ([`stacks/livekit/DEPLOY.md`](stacks/livekit/DEPLOY.md) has the exact commands)
 - [Setting up the overlay reserve](docs/runbooks/setting-up-the-overlay-reserve.md) — Pages, R2 and the Worker, so a blackout here does not blank the stream
 

@@ -23,6 +23,7 @@ services:
 
     networks:
       - edge
+      - voz
 
     volumes:
       # The only state: dash.db (+ its -wal/-shm and the -litestream directory). Litestream
@@ -32,6 +33,8 @@ services:
     environment:
       AUTH_MODE: access
       LITESTREAM_ENABLED: "true"
+      # O serviço de voz abaixo (transcrição e resposta em áudio do WhatsApp). Fora do ar = o robô só escreve.
+      VOICE_URL: http://tia-voz:8000
     # CF_ACCESS_*, ADMIN_EMAILS and R2_* come from .env (never committed).
     env_file: .env
 
@@ -54,7 +57,29 @@ services:
       retries: 3
       start_period: 30s
 
+  # Whisper (transcribes customers' WhatsApp audio) + Piper (the bot's spoken replies) + ffmpeg. Models are baked into the image:
+  # it runs on an internal network with NO internet and no published port; only tia-dash can reach it. Image shipped by
+  # scripts/deploy-voice.sh (built from voice/), before the first scripts/deploy.sh that includes this service.
+  tia-voz:
+    image: brittinho/tia-voz:${TIA_VOZ_VERSION:-1}
+    container_name: tia-voz
+    restart: unless-stopped
+    networks:
+      - voz
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Whisper small (int8) + one Piper voice. The NAS is short on free memory: keep the cap.
+    mem_limit: 1200m
+    cpus: 4
+
 networks:
+  voz:
+    internal: true
   # Shared with cloudflared so the tunnel can reach the container by name. Created once, by hand:
   #   docker network create edge
   edge:
